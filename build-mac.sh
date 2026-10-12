@@ -122,6 +122,14 @@ step "Packing a Java runtime into the app (so it runs without Java installed)"
 ./scripts/build-runtime.sh
 
 step "Building the app"
+# Copies of the runtime left by an older build can be read-only, and the
+# build can't copy over them. Clear them first.
+for stale in app/src-tauri/target/release/runtime app/src-tauri/target/release/engine app/src-tauri/target/release/bundle; do
+  if [ -e "$stale" ]; then
+    chmod -R u+w "$stale"
+    rm -rf "$stale"
+  fi
+done
 cd app
 npm ci --no-audit --no-fund --loglevel=error
 npx tauri build --bundles app
