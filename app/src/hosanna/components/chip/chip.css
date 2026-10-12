@@ -1,0 +1,50 @@
+@layer hosanna.components {
+  .hos-chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: var(--hos-control-h-sm);
+    padding: 0 10px;
+    border-radius: var(--hos-radius-md);
+    border: 1px solid var(--hos-border);
+    color: var(--hos-fg-muted);
+    font-size: var(--hos-text-sm);
+    font-weight: 550;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--hos-dur-fast) var(--hos-ease-out),
+      border-color var(--hos-dur-fast) var(--hos-ease-out),
+      color var(--hos-dur-fast) var(--hos-ease-out);
+  }
+  .hos-chip:hover {
+    border-color: var(--hos-border-strong);
+    color: var(--hos-fg);
+  }
+  .hos-chip[data-state="on"] {
+    background: var(--hos-accent-subtle);
+    border-color: transparent;
+    color: var(--hos-accent-fg);
+  }
+  .hos-chip__input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .hos-chip:has(.hos-chip__input:focus-visible) {
+    outline: var(--hos-ring-width) solid var(--hos-ring);
+    outline-offset: 1px;
+  }
+  .hos-chip__icon {
+    display: inline-grid;
+    place-items: center;
+  }
+  .hos-chip__icon svg {
+    width: 13px;
+    height: 13px;
+  }
+}

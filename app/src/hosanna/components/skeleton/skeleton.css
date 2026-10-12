@@ -1,0 +1,13 @@
+@layer hosanna.components {
+  .hos-skeleton {
+    border-radius: var(--hos-radius-sm);
+    background: var(--hos-skeleton);
+    animation: hos-skeleton-pulse 1.2s ease-in-out infinite;
+  }
+  @keyframes hos-skeleton-pulse {
+    50% { opacity: 0.55; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hos-skeleton { animation: none; }
+  }
+}

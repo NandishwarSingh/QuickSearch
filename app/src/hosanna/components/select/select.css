@@ -1,0 +1,51 @@
+@layer hosanna.components {
+  .hos-select {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: var(--hos-control-h-sm);
+    border: 1px solid var(--hos-border);
+    border-radius: var(--hos-radius-md);
+    color: var(--hos-fg-muted);
+    font-size: var(--hos-text-sm);
+    transition: border-color var(--hos-dur-fast) var(--hos-ease-out);
+  }
+  .hos-select:hover {
+    border-color: var(--hos-border-strong);
+  }
+  .hos-select__prefix {
+    padding-left: 10px;
+    color: var(--hos-fg-subtle);
+    pointer-events: none;
+  }
+  .hos-select__native {
+    appearance: none;
+    height: 100%;
+    padding: 0 26px 0 6px;
+    border: 0;
+    background: transparent;
+    color: var(--hos-fg);
+    font-size: var(--hos-text-sm);
+    font-weight: 550;
+    cursor: pointer;
+  }
+  .hos-select__native:focus-visible {
+    outline: none;
+  }
+  .hos-select:has(.hos-select__native:focus-visible) {
+    outline: var(--hos-ring-width) solid var(--hos-ring);
+    outline-offset: 1px;
+  }
+  .hos-select__native option {
+    background: var(--hos-surface-raised);
+    color: var(--hos-fg);
+  }
+  .hos-select__chevron {
+    position: absolute;
+    right: 8px;
+    width: 12px;
+    height: 12px;
+    pointer-events: none;
+    color: var(--hos-fg-subtle);
+  }
+}

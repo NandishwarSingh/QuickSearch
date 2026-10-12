@@ -1,0 +1,56 @@
+@layer hosanna.components {
+  .hos-field {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+  }
+  .hos-field__label {
+    font-size: var(--hos-text-sm);
+    font-weight: 600;
+    color: var(--hos-fg-muted);
+  }
+  .hos-field__required {
+    color: var(--hos-danger-fg);
+  }
+  .hos-field__hint {
+    font-size: var(--hos-text-sm);
+    color: var(--hos-fg-subtle);
+  }
+  .hos-field__error {
+    font-size: var(--hos-text-sm);
+    color: var(--hos-danger-fg);
+  }
+  .hos-field__error:empty {
+    display: contents;
+  }
+  .hos-input {
+    width: 100%;
+    min-width: 0;
+    height: var(--hos-control-h);
+    padding: 0 var(--hos-control-px);
+    border: 1px solid var(--hos-border-strong);
+    border-radius: var(--hos-radius-md);
+    background: var(--hos-surface-sunken);
+    color: var(--hos-fg);
+    font-size: var(--hos-text-md);
+    transition: border-color var(--hos-dur-fast) var(--hos-ease-out);
+  }
+  .hos-input::placeholder {
+    color: var(--hos-fg-subtle);
+  }
+  .hos-input:hover {
+    border-color: var(--hos-fg-subtle);
+  }
+  .hos-input:focus-visible {
+    outline: var(--hos-ring-width) solid var(--hos-ring);
+    outline-offset: -1px;
+    border-color: transparent;
+  }
+  .hos-input[aria-invalid="true"] {
+    border-color: var(--hos-danger);
+  }
+  .hos-input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

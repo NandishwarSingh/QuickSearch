@@ -1,0 +1,18 @@
+@layer hosanna.components {
+  .hos-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: var(--hos-radius-sm);
+    border: 1px solid var(--hos-border-strong);
+    border-bottom-width: 2px;
+    background: var(--hos-surface-raised);
+    color: var(--hos-fg-subtle);
+    font-family: var(--hos-font-mono);
+    font-size: 10.5px;
+    line-height: 1;
+  }
+}

@@ -1,0 +1,68 @@
+@layer hosanna.components {
+  .hos-menu {
+    z-index: 55;
+    min-width: 220px;
+    padding: 4px;
+    border-radius: var(--hos-radius-lg);
+    border: 1px solid var(--hos-border-strong);
+    background: var(--hos-surface-raised);
+    box-shadow: var(--hos-shadow-pop);
+    animation: hos-pop-in var(--hos-dur-base) var(--hos-ease-out);
+  }
+  .hos-menu[data-state="closed"] {
+    animation: hos-fade-out var(--hos-dur-fast) var(--hos-ease-in) forwards;
+  }
+  .hos-menu:focus-visible {
+    outline: none;
+  }
+  .hos-menu__item {
+    display: flex;
+    align-items: center;
+    gap: var(--hos-space-2);
+    width: 100%;
+    height: var(--hos-control-h);
+    padding: 0 var(--hos-space-2);
+    border-radius: var(--hos-radius-sm);
+    color: var(--hos-fg);
+    font-size: var(--hos-text-md);
+    text-align: left;
+  }
+  .hos-menu__item:hover,
+  .hos-menu__item:focus-visible {
+    background: var(--hos-surface-hover);
+    outline: none;
+  }
+  .hos-menu__item[data-tone="danger"] {
+    color: var(--hos-danger-fg);
+  }
+  .hos-menu__item[data-disabled] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .hos-menu__icon {
+    display: grid;
+    place-items: center;
+    width: 16px;
+    color: var(--hos-fg-subtle);
+  }
+  .hos-menu__icon svg {
+    width: 15px;
+    height: 15px;
+  }
+  .hos-menu__label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .hos-menu__shortcut {
+    color: var(--hos-fg-subtle);
+    font-size: var(--hos-text-xs);
+  }
+  .hos-menu__separator {
+    height: 1px;
+    margin: 4px 6px;
+    background: var(--hos-divider);
+  }
+}

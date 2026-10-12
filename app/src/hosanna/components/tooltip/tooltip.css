@@ -1,0 +1,18 @@
+@layer hosanna.components {
+  .hos-tooltip {
+    z-index: 60;
+    max-width: 260px;
+    padding: 4px 8px;
+    border-radius: var(--hos-radius-sm);
+    background: var(--hos-fg);
+    color: var(--hos-bg);
+    font-size: var(--hos-text-sm);
+    font-weight: 500;
+    line-height: 1.35;
+    pointer-events: none;
+    animation: hos-fade-in var(--hos-dur-fast) var(--hos-ease-out);
+  }
+  .hos-tooltip[data-state="closed"] {
+    animation: hos-fade-out var(--hos-dur-fast) var(--hos-ease-in) forwards;
+  }
+}

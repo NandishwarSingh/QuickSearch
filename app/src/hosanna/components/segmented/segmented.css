@@ -1,0 +1,44 @@
+@layer hosanna.components {
+  .hos-segmented {
+    display: inline-flex;
+    padding: 2px;
+    gap: 2px;
+    border-radius: var(--hos-radius-md);
+    background: var(--hos-surface-sunken);
+    border: 1px solid var(--hos-border);
+  }
+  .hos-segmented__item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: calc(var(--hos-control-h-sm) - 2px);
+    padding: 0 10px;
+    border-radius: var(--hos-radius-sm);
+    font-size: var(--hos-text-sm);
+    font-weight: 550;
+    color: var(--hos-fg-subtle);
+    cursor: pointer;
+    transition:
+      background-color var(--hos-dur-fast) var(--hos-ease-out),
+      color var(--hos-dur-fast) var(--hos-ease-out);
+  }
+  .hos-segmented__item:hover {
+    color: var(--hos-fg);
+  }
+  .hos-segmented__item[data-state="on"] {
+    background: var(--hos-surface-raised);
+    color: var(--hos-fg);
+    box-shadow: var(--hos-shadow-rest), inset 0 0 0 1px var(--hos-border-strong);
+  }
+  .hos-segmented__input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .hos-segmented__item:has(.hos-segmented__input:focus-visible) {
+    outline: var(--hos-ring-width) solid var(--hos-ring);
+    outline-offset: 1px;
+  }
+}

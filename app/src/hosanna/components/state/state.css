@@ -1,0 +1,45 @@
+@layer hosanna.components {
+  .hos-empty-state,
+  .hos-error-state {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: var(--hos-space-2);
+    padding: var(--hos-space-7) var(--hos-space-5);
+    text-align: center;
+  }
+  .hos-empty-state__art {
+    margin-bottom: var(--hos-space-3);
+    color: var(--hos-fg-subtle);
+  }
+  .hos-empty-state__title,
+  .hos-error-state__title {
+    font-size: var(--hos-text-lg);
+  }
+  .hos-empty-state__description,
+  .hos-error-state__description {
+    max-width: 44ch;
+    color: var(--hos-fg-muted);
+    font-size: var(--hos-text-md);
+    text-wrap: pretty;
+  }
+  .hos-empty-state__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--hos-space-2);
+    margin-top: var(--hos-space-3);
+  }
+  .hos-error-state__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--hos-danger);
+    margin-bottom: var(--hos-space-1);
+  }
+  .hos-error-state__detail {
+    font-family: var(--hos-font-mono);
+    font-size: var(--hos-text-xs);
+    color: var(--hos-fg-subtle);
+  }
+}

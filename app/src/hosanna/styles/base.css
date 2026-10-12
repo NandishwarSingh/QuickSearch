@@ -1,0 +1,71 @@
+@layer hosanna.base {
+  body {
+    font-family: var(--hos-font-sans);
+    font-size: var(--hos-text-base);
+    line-height: var(--hos-leading);
+    color: var(--hos-fg);
+    background: var(--hos-bg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01", "cv05";
+  }
+
+  ::selection {
+    background: var(--hos-selection);
+  }
+
+  /* The one focus style in the library. */
+  :focus-visible {
+    outline: var(--hos-ring-width) solid var(--hos-ring);
+    outline-offset: var(--hos-ring-offset);
+    border-radius: var(--hos-radius-sm);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 600;
+    line-height: var(--hos-leading-tight);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  code,
+  kbd,
+  .hos-mono {
+    font-family: var(--hos-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hos-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @keyframes hos-fade-in {
+    from { opacity: 0; }
+  }
+  @keyframes hos-fade-out {
+    to { opacity: 0; }
+  }
+  @keyframes hos-pop-in {
+    from { opacity: 0; transform: translateY(4px) scale(0.98); }
+  }
+  @keyframes hos-pop-out {
+    to { opacity: 0; transform: translateY(4px) scale(0.98); }
+  }
+  @keyframes hos-slide-up {
+    from { opacity: 0; transform: translateY(8px); }
+  }
+  @keyframes hos-slide-down-out {
+    to { opacity: 0; transform: translateY(8px); }
+  }
+}

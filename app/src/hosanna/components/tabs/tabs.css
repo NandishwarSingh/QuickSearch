@@ -1,0 +1,44 @@
+@layer hosanna.components {
+  .hos-tabs {
+    display: flex;
+    gap: var(--hos-space-4);
+    border-bottom: 1px solid var(--hos-divider);
+    padding: 0 var(--hos-space-4);
+  }
+  .hos-tabs__tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 38px;
+    color: var(--hos-fg-subtle);
+    font-size: var(--hos-text-md);
+    font-weight: 560;
+    white-space: nowrap;
+    transition: color var(--hos-dur-fast) var(--hos-ease-out);
+  }
+  .hos-tabs__tab:hover {
+    color: var(--hos-fg-muted);
+  }
+  .hos-tabs__tab[data-state="active"] {
+    color: var(--hos-fg);
+  }
+  .hos-tabs__tab::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--hos-fg);
+    transform: scaleX(0);
+    transition: transform var(--hos-dur-base) var(--hos-ease-out);
+  }
+  .hos-tabs__tab[data-state="active"]::after {
+    transform: scaleX(1);
+  }
+  .hos-tabs__panel:focus-visible {
+    outline-offset: -2px;
+  }
+}

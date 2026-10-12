@@ -1,0 +1,41 @@
+@layer hosanna.components {
+  .hos-icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: var(--hos-control-h);
+    height: var(--hos-control-h);
+    border-radius: var(--hos-radius-md);
+    border: 1px solid transparent;
+    color: var(--hos-fg-muted);
+    flex: none;
+    transition:
+      background-color var(--hos-dur-fast) var(--hos-ease-out),
+      color var(--hos-dur-fast) var(--hos-ease-out),
+      transform var(--hos-dur-fast) var(--hos-ease-out);
+  }
+  .hos-icon-button:hover {
+    background: var(--hos-surface-hover);
+    color: var(--hos-fg);
+  }
+  .hos-icon-button:active {
+    transform: scale(0.94);
+  }
+  .hos-icon-button[data-variant="secondary"] {
+    border-color: var(--hos-border-strong);
+    background: var(--hos-surface-raised);
+  }
+  .hos-icon-button[data-size="sm"] {
+    width: var(--hos-control-h-sm);
+    height: var(--hos-control-h-sm);
+  }
+  .hos-icon-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+    background: transparent;
+  }
+  .hos-icon-button svg {
+    width: 16px;
+    height: 16px;
+  }
+}
